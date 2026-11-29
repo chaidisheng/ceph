@@ -247,6 +247,10 @@ Global commands
   Show utilization statistics, including disk usage (bytes) and object
   counts, over the entire system and broken down by pool.
 
+:command:`cppool` *src-pool* *dest-pool*
+  Copy all objects from *src-pool* to *dest-pool*. Does not preserve
+  ``user_version`` or self-managed snapshots.
+
 :command:`list-inconsistent-pg` *pool*
   List inconsistent PGs in given pool.
 
@@ -269,11 +273,21 @@ Pool specific commands
   large as your input file. Unless your objects are of reasonable and consistent sizes, that
   is probably not what you want -- consider using RGW/S3, CephFS, or RBD instead.
 
+:command:`cp` *src-obj* [*target-obj*]
+  Copy object *src-obj*. With one object name, copy into ``--target-pool``
+  (required in that form) keeping the same name. With two names, copy to
+  *target-obj* in ``--target-pool`` if set, otherwise in the source pool.
+
 :command:`append` *name* *infile*
   Append object name to the cluster with contents from infile.
 
 :command:`rm` [--force-full] *name* ...
   Remove object(s) with name(s). With ``--force-full`` will remove when cluster is marked full.
+
+:command:`purge` *pool-name* --yes-i-really-really-mean-it
+  Remove all objects from pool *pool-name* without removing the pool
+  itself. This permanently destroys all objects in the pool; the
+  confirmation flag is required.
 
 :command:`listwatchers` *name*
   List the watchers of object name.

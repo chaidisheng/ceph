@@ -343,6 +343,9 @@ Commands
 :command:`group create` *group-spec*
   Create a group.
 
+:command:`group info` [--format *format*] *group-spec*
+  Show information about a group.
+
 :command:`group image add` *group-spec* *image-spec*
   Add an image to a group.
 
@@ -628,6 +631,9 @@ Commands
 :command:`pool init` [*pool-name*] [--force]
   Initialize pool for use by RBD. Newly created pools must be initialized
   prior to use.
+
+:command:`pool stats` [*pool-name*] [--format *format*]
+  Display pool statistics. Note: legacy v1 images are not included in stats.
 
 :command:`resize` (-s | --size *size-in-M/G/T*) [--allow-shrink] [--encryption-format *encryption-format* --encryption-passphrase-file *passphrase-file*]... *image-spec*
   Resize rbd image. The size parameter also needs to be specified.
